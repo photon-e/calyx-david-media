@@ -1,2 +1,23 @@
 import { defineConfig } from 'vite';
-export default defineConfig({build:{sourcemap:false,rollupOptions:{output:{manualChunks:{vendor:['react','react-dom'],motion:['framer-motion']}}}}});
+
+export default defineConfig({
+  build: {
+    sourcemap: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: /node_modules[\\/]react(?:-dom)?[\\/]/,
+            },
+            {
+              name: 'motion',
+              test: /node_modules[\\/]framer-motion[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
+});
